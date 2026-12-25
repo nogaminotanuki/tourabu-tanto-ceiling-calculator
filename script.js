@@ -101,7 +101,6 @@ function renderNotices(state, result) {
 function render(state, result) {
   $("ceilingSummary").textContent = `天井 ${format(state.ceiling)}P`;
   $("remainingPoints").textContent = `${format(result.remaining)}P`;
-  $("baseForge").textContent = `${format(result.baseForge)}回`;
   $("baseForgeCompare").textContent = `${format(result.baseForge)}回`;
   $("totalForge").textContent = format(result.totalForge);
   $("cardForgeCount").textContent = `${format(result.cardForgeCount)}回`;
@@ -237,7 +236,6 @@ if (typeof document !== "undefined") {
       input.addEventListener("change", normalizeInput);
       input.addEventListener("blur", normalizeInput);
     });
-    $("calculateButton").addEventListener("click", update);
     $("copyResult").addEventListener("click", copyResult);
     $("clearInputs").addEventListener("click", clearInputs);
     $("resetSettings").addEventListener("click", resetSettings);

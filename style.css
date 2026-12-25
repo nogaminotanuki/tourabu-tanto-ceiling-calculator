@@ -2,7 +2,7 @@
   color-scheme: light;
   --ink: #202a24;
   --muted: #68716b;
-  --deep: #25372e;
+  --deep: #2c4130;
   --green: #3f6651;
   --green-soft: #edf3ef;
   --gold: #a77b32;
@@ -30,10 +30,21 @@ h1 span { color: #e2be78; }
 .compact-settings span { padding: 7px 11px; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; background: rgba(255,255,255,.08); font-size: 13px; font-weight: 700; white-space: nowrap; }
 
 .app-shell { width: min(1160px, calc(100% - 32px)); margin: 18px auto; }
+.tools-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  margin-bottom: 6px;
+  color: var(--deep);
+  font-size: .9rem;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
 .app-grid { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 16px; }
 .column { display: flex; flex-direction: column; gap: 12px; }
 .panel { border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.96); box-shadow: var(--shadow); }
-.input-panel, .cards-panel, .result-panel, .resource-panel { padding: 16px 18px; }
+.input-panel, .cards-panel, .result-panel { padding: 16px 18px; }
+.resource-panel { margin-top: 12px; padding-top: 12px; border-top: 1px solid #dfd2b3; text-align: left; }
 .section-heading { display: flex; align-items: center; gap: 10px; margin-bottom: 11px; }
 .section-heading h2, .resource-heading-row h2 { margin: 0; font-size: 18px; }
 .step { flex: 0 0 auto; padding: 3px 8px; border-radius: 4px; color: #fff; background: var(--green); font-size: 11px; font-weight: 800; letter-spacing: .08em; }
@@ -63,11 +74,8 @@ h1 span { color: #e2be78; }
 .notice-stack { display: grid; gap: 6px; margin-top: 8px; }
 .notice { margin: 0; padding: 7px 9px; border-radius: 6px; color: var(--warn); background: #fff5e9; border: 1px solid #e9cda9; font-size: 12px; font-weight: 700; }
 .button-help { margin: -5px 0 0; color: var(--muted); font-size: 11px; text-align: center; }
-.action-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; }
-.calculate-button, .copy-button, .clear-button { min-height: 44px; border-radius: 9px; font-weight: 800; }
-.calculate-button { width: 100%; border: 0; color: #fff; background: var(--green); box-shadow: 0 3px 0 #294839; }
-.calculate-button:hover { background: #345a46; }
-.calculate-button:active { transform: translateY(1px); box-shadow: 0 2px 0 #294839; }
+.action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.copy-button, .clear-button { min-height: 44px; border-radius: 9px; font-weight: 800; }
 .copy-button { padding: 7px 16px; border: 1px solid var(--green); color: var(--green); background: var(--green-soft); }
 .copy-button:hover { color: #fff; background: var(--green); }
 .clear-button { padding: 7px 14px; border: 1px solid #9ba89f; color: var(--deep); background: #fff; }
@@ -120,8 +128,6 @@ footer p { margin: 2px 0; }
   .card-row { grid-template-columns: 40px minmax(82px, 1fr) 105px; }
   .batch-text { grid-column: 2 / 4; margin-top: -7px; }
   .settings-grid { grid-template-columns: 1fr; }
-  .action-row { grid-template-columns: 1fr 1fr; }
-  .calculate-button { grid-column: 1 / -1; }
 }
 
 @media (max-width: 760px) {
@@ -134,7 +140,6 @@ footer p { margin: 2px 0; }
   .column-right { display: contents; }
   .cards-panel { order: 2; }
   .result-panel { order: 3; }
-  .resource-panel { order: 4; }
   .action-row { order: 5; }
   .button-help { order: 6; }
   .settings-panel { margin-top: 12px; }
@@ -143,7 +148,7 @@ footer p { margin: 2px 0; }
 @media (max-width: 480px) {
   .header-inner, .app-shell, footer { width: min(100% - 20px, 1160px); }
   h1 { font-size: 23px; }
-  .input-panel, .cards-panel, .result-panel, .resource-panel { padding: 14px 12px; }
+  .input-panel, .cards-panel, .result-panel { padding: 14px 12px; }
   .main-input { font-size: 27px; }
   .baseline-row { display: grid; }
   .card-row { grid-template-columns: 36px minmax(75px, 1fr) 92px; gap: 7px; padding: 6px; }
@@ -156,7 +161,6 @@ footer p { margin: 2px 0; }
   .resource-result-list { grid-template-columns: 1fr 1fr; }
   .settings-grid fieldset { grid-template-columns: 1fr 1fr; }
   .action-row { grid-template-columns: 1fr; }
-  .calculate-button { grid-column: auto; }
 }
 
 @media (max-width: 340px) {

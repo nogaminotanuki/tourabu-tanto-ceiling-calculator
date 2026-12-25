@@ -18,14 +18,14 @@
   <meta name="twitter:description" content="現在の顕現ポイントと御札から、天井までの鍛刀回数と必要資源を自動計算。">
   <meta name="twitter:image" content="https://nogaminotanuki.github.io/tourabu-tanto-ceiling-calculator/assets/ogp.png">
   <title>とうらぶ鍛刀 天井計算機｜期間限定鍛刀・顕現ポイント計算</title>
-  <link rel="stylesheet" href="./style.css?v=1.1.1">
-  <script src="./script.js?v=1.1.1" defer></script>
+  <link rel="stylesheet" href="./style.css?v=1.1.2">
+  <script src="./script.js?v=1.1.2" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
       <div>
-        <p class="eyebrow">刀剣乱舞ONLINE 非公式ファンツール</p>
+        <p class="eyebrow">ノガミの狸｜刀剣乱舞ONLINE 非公式ファンツール</p>
         <h1>とうらぶ鍛刀 <span>天井計算機</span></h1>
       </div>
       <div class="compact-settings" aria-label="現在の計算設定">
@@ -36,6 +36,7 @@
   </header>
 
   <main class="app-shell">
+    <a class="tools-back" href="https://nogaminotanuki.github.io/nogami-otayori-post/tools/">← ツール置き場</a>
     <div class="app-grid">
       <section class="column column-left" aria-labelledby="step1Heading">
         <div class="panel input-panel">
@@ -50,7 +51,6 @@
           <p id="currentHelp" class="help-text">現在表示されている顕現ポイントを入力</p>
           <div class="baseline-row">
             <span>残り <strong id="remainingPoints">5,000P</strong></span>
-            <span>札なしだけなら <strong id="baseForge">1,000回</strong></span>
           </div>
         </div>
 
@@ -64,11 +64,17 @@
           </div>
           <p class="used-cards-row" id="usedCardsRow" hidden>天井到達までの札内訳：<strong id="usedCardsSummary"></strong></p>
           <p class="compare-text">札なしだけなら <strong id="baseForgeCompare">1,000回</strong></p>
-          <div class="notice-stack" id="noticeStack" aria-live="polite"></div>
+          <div class="notice-stack" id="noticeStack"></div>
+          <section class="resource-panel" aria-labelledby="resourceHeading">
+            <div class="resource-heading-row">
+              <h2 id="resourceHeading">天井までの必要資源</h2>
+              <span id="resourceRecipeLabel">ALL700で計算</span>
+            </div>
+            <div id="resourceResult" class="resource-result"><span>各資源</span><strong>700,000</strong></div>
+          </section>
         </section>
 
         <div class="action-row">
-          <button class="calculate-button" id="calculateButton" type="button">再計算</button>
           <button class="copy-button" id="copyResult" type="button">結果をコピー</button>
           <button class="clear-button" id="clearInputs" type="button">現在P・御札をクリア</button>
         </div>
@@ -117,13 +123,6 @@
           <p class="carryover-row" id="carryoverRow" hidden><span id="ceilingCountSummary">天井1回分</span> ／ 次の天井への持ち越し <strong id="carryoverPoints">0P</strong></p>
         </div>
 
-        <section class="panel resource-panel" aria-labelledby="resourceHeading">
-          <div class="resource-heading-row">
-            <h2 id="resourceHeading">天井までの必要資源</h2>
-            <span id="resourceRecipeLabel">ALL700で計算</span>
-          </div>
-          <div id="resourceResult" class="resource-result"><span>各資源</span><strong>700,000</strong></div>
-        </section>
       </section>
     </div>
 
@@ -146,7 +145,7 @@
   <footer>
     <p>本ツールは『刀剣乱舞ONLINE』の非公式ファンツールです。公式運営および関係各社とは関係ありません。</p>
     <p>ゲームの仕様変更により計算結果と実際の内容が異なる場合があります。最新のキャンペーン条件は公式情報をご確認ください。</p>
-    <p>Ver.1.1.1</p>
+    <p>Ver.1.1.2</p>
   </footer>
 </body>
 </html>
